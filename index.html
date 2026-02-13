@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Sahana 🌻</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Quicksand:wght@300;400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --pastel-yellow: #FFF4B8;
+      --sunflower-yellow: #FFC72C;
+      --cream: #FFF9E6;
+      --sage-green: #7FB77E;
+      --golden: #E6A817;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--pastel-yellow) 50%, var(--cream) 100%);
+      min-height: 100%;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      min-height: 100%;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .playfair {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(30px);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .page.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .glow-btn {
+      background: linear-gradient(135deg, var(--sunflower-yellow), var(--golden));
+      border: none;
+      padding: 0.75rem 1.75rem;
+      border-radius: 50px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: #3d2e0a;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(255, 199, 44, 0.5), 0 8px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow-btn::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: rotate(45deg);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%) rotate(45deg);
+      }
+
+      100% {
+        transform: translateX(100%) rotate(45deg);
+      }
+    }
+
+    .glow-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 50px rgba(255, 199, 44, 0.7), 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .glow-btn-secondary {
+      background: linear-gradient(135deg, var(--sage-green), #5a9a5a);
+      color: white;
+      box-shadow: 0 0 25px rgba(127, 183, 126, 0.4), 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .glow-btn-secondary:hover {
+      box-shadow: 0 0 40px rgba(127, 183, 126, 0.6), 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .spotify-btn {
+      background: linear-gradient(135deg, #1DB954, #158c3f);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+    }
+
+    .spotify-btn:hover {
+      box-shadow: 0 0 40px rgba(29, 185, 84, 0.5), 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-box {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 244, 184, 0.8));
+      border: 2px solid var(--sunflower-yellow);
+      border-radius: 20px;
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      width: clamp(250px, 85vw, 300px);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 40px rgba(255, 199, 44, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent, rgba(255, 199, 44, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 0 60px rgba(255, 199, 44, 0.5), 0 20px 50px rgba(0, 0, 0, 0.1);
+      border-color: var(--golden);
+    }
+
+    .feature-box:hover::before {
+      opacity: 1;
+    }
+
+    .input-romantic {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--pastel-yellow);
+      border-radius: 15px;
+      padding: 0.75rem 1rem;
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      width: 90%;
+      max-width: 350px;
+      text-align: center;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .input-romantic:focus {
+      border-color: var(--sunflower-yellow);
+      box-shadow: 0 0 25px rgba(255, 199, 44, 0.4);
+    }
+
+    /* Floating Sunflowers */
+    .sunflower {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatSunflower 20s infinite ease-in-out;
+    }
+
+    @keyframes floatSunflower {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.6;
+      }
+
+      25% {
+        transform: translateY(-30px) rotate(5deg);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(-3deg);
+        opacity: 0.7;
+      }
+
+      75% {
+        transform: translateY(-40px) rotate(8deg);
+        opacity: 0.9;
+      }
+    }
+
+    /* Gallery Styles */
+    .gallery-container {
+      position: relative;
+      width: 90vw;
+      max-width: 600px;
+      aspect-ratio: 16 / 12;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(2rem, 10vw, 4rem);
+      background: linear-gradient(135deg, #FFE4B5, #FFDAB9);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .gallery-image.active {
+      opacity: 1;
+    }
+
+    .gallery-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .gallery-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-dot.active {
+      background: var(--sunflower-yellow);
+      transform: scale(1.3);
+    }
+
+    /* Video Player */
+    .video-player {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 244, 184, 0.9));
+      border-radius: 25px;
+      padding: clamp(1.5rem, 5vw, 2rem);
+      width: 90vw;
+      max-width: 500px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      margin: 0 auto;
+    }
+
+    .video-container {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .video-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .video-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #ddd;
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-progress-fill {
+      height: 100%;
+      background: linear-gradient(135deg, var(--sunflower-yellow), var(--golden));
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    .video-time {
+      font-size: 0.85rem;
+      color: #666;
+      text-align: center;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .play-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sunflower-yellow), var(--golden));
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      box-shadow: 0 5px 20px rgba(255, 199, 44, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 30px rgba(255, 199, 44, 0.6);
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Grumpy Face */
+    .grumpy-face {
+      font-size: clamp(4rem, 15vw, 8rem);
+      animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-10px);
+      }
+
+      75% {
+        transform: translateX(10px);
+      }
+    }
+
+    .heart-float {
+      animation: heartFloat 2s ease-in-out infinite;
+    }
+
+    @keyframes heartFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-10px) scale(1.1);
+      }
+    }
+
+    /* Responsive Text */
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+    }
+
+    p {
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      line-height: 1.5;
+    }
+
+    /* Button Container */
+    .btn-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 640px) {
+      .btn-container {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    /* Gallery Controls */
+    .gallery-controls {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+  </style>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full">
+  <div class="app-wrapper" id="app"><!-- Floating Sunflowers Background -->
+    <div id="sunflowers-container"></div><!-- Page 1: Welcome -->
+    <div class="page active" id="page-welcome">
+      <div class="text-center relative z-10 w-full">
+        <div class="text-5xl sm:text-6xl md:text-7xl mb-4 sm:mb-6 heart-float">
+          🌻
+        </div>
+        <h1 class="playfair" style="color: #3d2e0a;" id="greeting-display">Hey Sahana 🌻</h1>
+        <p class="mb-4 sm:mb-8 max-w-md mx-auto px-4" style="color: #5a4a1a;">I cordially request you to click the link
+          below… <span class="text-xl sm:text-2xl">(pleaseeee 🥺)</span></p><a
+          href="https://open.spotify.com/playlist/1Cn84ojY46udjNTD39EPQj?si=0v9td97pRFS-YZXBEFNiqQ&amp;pt=326354aaa15b0fd7da59bce3bbac3abd&amp;pi=edLcu1tTSnWU-"
+          target="_blank" rel="noopener noreferrer" class="glow-btn spotify-btn inline-flex mb-6 sm:mb-8">
+          <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+          </svg> Open Link </a>
+        <div class="btn-container"><button class="glow-btn" onclick="navigateTo('page-special')">Yes please 💛</button>
+          <button class="glow-btn glow-btn-secondary" onclick="navigateTo('page-please')">No thanks</button>
+        </div>
+      </div>
+    </div><!-- Page 2: Please! -->
+    <div class="page" id="page-please">
+      <div class="text-center relative z-10 w-full px-4">
+        <div class="text-6xl sm:text-7xl md:text-8xl mb-6 sm:mb-8">
+          🥺
+        </div>
+        <h1 class="playfair" style="color: #3d2e0a;">PLEASE I PROMISE YOU'LL LIKE IT :c</h1><button
+          class="glow-btn mt-6" onclick="navigateTo('page-welcome')"> Okay fine 🌻 </button>
+      </div>
+    </div><!-- Page 3: Special -->
+    <div class="page" id="page-special">
+      <div class="text-center relative z-10 w-full px-4">
+        <div class="text-5xl sm:text-6xl md:text-6xl mb-4 sm:mb-6 heart-float">
+          ✨
+        </div>
+        <h1 class="playfair" style="color: #3d2e0a;">HAHAHA GOTCHA ✨</h1>
+        <p class="mb-4 sm:mb-6" style="color: #5a4a1a;">Type your name to unlock the surprise...</p><input type="text"
+          class="input-romantic mb-4 sm:mb-6" id="name-input" placeholder="Your name here..." autocomplete="off">
+        <br><button class="glow-btn" onclick="checkName()">Unlock 🔓</button>
+      </div>
+    </div><!-- Page 4: Wrong Name -->
+    <div class="page" id="page-wrong">
+      <div class="text-center relative z-10 w-full px-4">
+        <div class="grumpy-face mb-4 sm:mb-6">
+          😡
+        </div>
+        <h1 class="playfair" style="color: #3d2e0a;">That's not your name silly.</h1><button class="glow-btn mt-6"
+          onclick="navigateTo('page-special')"> Tchtch 🔄 </button>
+      </div>
+    </div><!-- Page 5: Main Menu -->
+    <div class="page" id="page-menu">
+      <div class="text-center relative z-10 w-full px-4">
+        <div class="text-4xl sm:text-5xl md:text-5xl mb-3 sm:mb-4 heart-float">
+          💛
+        </div>
+        <h1 class="playfair" style="color: #3d2e0a;">Hihiii, <span id="name-display">Sahana</span></h1>
+        <p class="mb-6 sm:mb-10" style="color: #5a4a1a;">Choose what you'd like to explore...</p>
+        <div class="flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center items-center flex-wrap">
+          <div class="feature-box" onclick="navigateTo('page-gallery')">
+            <div class="text-4xl sm:text-5xl mb-3">
+              📸
+            </div>
+            <h2 class="playfair" style="color: #3d2e0a;">Our Memories</h2>
+            <p class="text-sm" style="color: #5a4a1a;">A collection of precious moments</p>
+          </div>
+          <div class="feature-box" onclick="navigateTo('page-video')">
+            <div class="text-4xl sm:text-5xl mb-3">
+              🎬
+            </div>
+            <h2 class="playfair" style="color: #3d2e0a;">Something I Made For You</h2>
+            <p class="text-sm" style="color: #5a4a1a;">A song i wrote just for you</p>
+          </div>
+        </div><button class="glow-btn mt-6 sm:mt-10" onclick="navigateTo('page-final')"> Skip to Final Message 💌
+        </button>
+      </div>
+    </div><!-- Page 6: Gallery -->
+    <div class="page" id="page-gallery">
+      <div class="text-center relative z-10 w-full px-4">
+        <h1 class="playfair" style="color: #3d2e0a;">Our Memories 🌻</h1>
+        <div class="gallery-container mx-auto mt-4 sm:mt-6">
+          <div class="gallery-nav" id="gallery-nav"></div>
+        </div>
+        <div class="gallery-controls"><button class="glow-btn glow-btn-secondary text-sm sm:text-base"
+            onclick="prevImage()">← Previous</button> <button class="glow-btn text-sm sm:text-base"
+            onclick="nextImage()">Next →</button>
+        </div><button class="glow-btn mt-4 sm:mt-6" onclick="navigateTo('page-menu')"
+          style="background: linear-gradient(135deg, #a8a8a8, #888888);"> Back to Menu </button>
+      </div>
+    </div><!-- Page 7: Video Player -->
+    <div class="page" id="page-video">
+      <div class="text-center relative z-10 w-full px-4">
+        <h1 class="playfair mb-4 sm:mb-6" style="color: #3d2e0a;">Something I Made For You 🎬</h1>
+        <div class="video-player">
+          <div class="video-container">
+            <video id="video-element" controlslist="nodownload">
+              <source src="" type="video/mp4"> Your browser doesn't support HTML5 video.
+            </video>
+          </div>
+          <div class="video-controls">
+            <div class="video-progress-bar" onclick="seekVideo(event)">
+              <div class="video-progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="video-time"><span id="current-time">0:00</span> / <span id="duration-time">0:00</span>
+            </div>
+          </div>
+          <h2 class="playfair" style="color: #3d2e0a;">To you,</h2>
+          <p class="text-sm mb-4" style="color: #5a4a1a;">The Judy to my Nick ❤️</p>
+          <div class="text-center"><button class="play-btn" id="play-btn" onclick="toggleVideoPlay()">
+              <svg id="play-icon" width="24" height="24" viewbox="0 0 24 24" fill="#3d2e0a">
+                <path d="M8 5v14l11-7z" />
+              </svg></button>
+          </div>
+          <p class="text-xs mt-4 italic" style="color: #888;">I hope you like it :D</p>
+        </div>
+        <div class="btn-container mt-6 sm:mt-8"><button class="glow-btn" onclick="navigateTo('page-menu')"
+            style="background: linear-gradient(135deg, #a8a8a8, #888888);"> Back to Menu </button> <button
+            class="glow-btn" onclick="navigateTo('page-final')"> Continue to Final Message 💌 </button>
+        </div>
+      </div>
+    </div><!-- Page 8: Final -->
+    <div class="page" id="page-final">
+      <div class="text-center relative z-10 w-full px-4">
+        <div class="text-5xl sm:text-6xl md:text-7xl mb-4 sm:mb-6 heart-float">
+          🌻💛
+        </div>
+        <h1 class="playfair" style="color: #3d2e0a;" id="final-display">Thank you for existing</h1>
+        <p class="text-lg sm:text-xl md:text-2xl mb-6 sm:mb-8" style="color: #5a4a1a;">🌻💛 I love you so muchh
+          djsbkjdhsahka 💛🌻</p>
+        <div class="text-3xl sm:text-4xl mb-6 sm:mb-8">
+          ✨🌻💛🌻✨
+        </div><button class="glow-btn" onclick="navigateTo('page-welcome')"> Start Over 🔄 </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      recipient_name: "Sahana",
+      greeting_text: "Hey Sahana 🌻",
+      final_message: "Thank you for existing",
+      background_color: "#FFF9E6",
+      text_color: "#3d2e0a",
+      accent_color: "#FFC72C",
+      secondary_color: "#7FB77E",
+      surface_color: "#FFF4B8"
+    };
+
+    const customPictures = [
+      "20250425_152536.jpg",
+      "20260106_143736.jpg",
+      "20250716_164439.jpg",
+      "20250821_155942.jpg",
+      "20251113_123200.jpg",
+      "20251120_094137.jpg",
+      "20251127_163836.jpg",
+      "20260106_143333.jpg",
+      "Screenshot_20250901_155221_Gallery.jpg",
+      "20260107_150656.jpg",
+    ];
+
+    const videoURL = "final smol.mp4";
+
+    let config = { ...defaultConfig };
+    let currentPage = 'page-welcome';
+    let currentImageIndex = 0;
+    let totalImages = customPictures.length;
+    let isVideoPlaying = false;
+
+    // Navigation function
+    function navigateTo(pageId) {
+      const currentEl = document.getElementById(currentPage);
+      const nextEl = document.getElementById(pageId);
+
+      if (currentEl) {
+        currentEl.classList.remove('active');
+      }
+
+      setTimeout(() => {
+        if (nextEl) {
+          nextEl.classList.add('active');
+          currentPage = pageId;
+
+          if (pageId === 'page-final') {
+            createConfetti();
+          }
+
+          if (pageId === 'page-gallery') {
+            initGalleryNav();
+          }
+
+          if (pageId === 'page-video' && videoURL) {
+            const source = document.querySelector('#video-element source');
+            source.src = videoURL;
+            document.getElementById('video-element').load();
+          }
+        }
+      }, 100);
+    }
+
+    // Check name function
+    function checkName() {
+      const input = document.getElementById('name-input');
+      const name = input.value.trim().toLowerCase();
+      const expectedName = config.recipient_name.toLowerCase();
+
+      if (name === expectedName || name === 'sahana') {
+        document.getElementById('name-display').textContent = config.recipient_name;
+        navigateTo('page-menu');
+        input.value = '';
+      } else {
+        navigateTo('page-wrong');
+        input.value = '';
+      }
+    }
+
+    // Gallery functions
+    function initGalleryNav() {
+      const nav = document.getElementById('gallery-nav');
+      nav.innerHTML = '';
+
+      for (let i = 0; i < totalImages; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'gallery-dot' + (i === currentImageIndex ? ' active' : '');
+        dot.onclick = () => goToImage(i);
+        nav.appendChild(dot);
+      }
+    }
+
+    function updateGallery() {
+      const images = document.querySelectorAll('.gallery-image');
+      const dots = document.querySelectorAll('.gallery-dot');
+
+      images.forEach((img, i) => {
+        img.classList.toggle('active', i === currentImageIndex);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentImageIndex);
+      });
+    }
+
+    function nextImage() {
+      currentImageIndex = (currentImageIndex + 1) % totalImages;
+      updateGallery();
+    }
+
+    function prevImage() {
+      currentImageIndex = (currentImageIndex - 1 + totalImages) % totalImages;
+      updateGallery();
+    }
+
+    function goToImage(index) {
+      currentImageIndex = index;
+      updateGallery();
+    }
+
+    // Video player functions
+    function toggleVideoPlay() {
+      if (!videoURL) return;
+
+      const video = document.getElementById('video-element');
+      const playIcon = document.getElementById('play-icon');
+
+      if (isVideoPlaying) {
+        video.pause();
+        playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      } else {
+        video.play();
+        playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+      }
+
+      isVideoPlaying = !isVideoPlaying;
+    }
+
+    function seekVideo(event) {
+      if (!videoURL) return;
+
+      const video = document.getElementById('video-element');
+      const progressBar = event.currentTarget;
+      const clickX = event.offsetX;
+      const width = progressBar.offsetWidth;
+      const percentage = clickX / width;
+
+      video.currentTime = percentage * video.duration;
+    }
+
+    function updateVideoProgress() {
+      const video = document.getElementById('video-element');
+      const progressFill = document.getElementById('progress-fill');
+      const currentTimeEl = document.getElementById('current-time');
+
+      if (video.duration) {
+        const percentage = (video.currentTime / video.duration) * 100;
+        progressFill.style.width = percentage + '%';
+      }
+
+      currentTimeEl.textContent = formatTime(video.currentTime);
+    }
+
+    function updateVideoDuration() {
+      const video = document.getElementById('video-element');
+      const durationEl = document.getElementById('duration-time');
+      durationEl.textContent = formatTime(video.duration);
+    }
+
+    function formatTime(seconds) {
+      if (!seconds || isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    // Update video when it ends
+    document.addEventListener('DOMContentLoaded', () => {
+      const video = document.getElementById('video-element');
+      if (video) {
+        video.addEventListener('ended', () => {
+          isVideoPlaying = false;
+          document.getElementById('play-icon').innerHTML = '<path d="M8 5v14l11-7z"/>';
+        });
+
+        video.addEventListener('timeupdate', updateVideoProgress);
+        video.addEventListener('loadedmetadata', updateVideoDuration);
+      }
+    });
+
+    // Confetti function
+    function createConfetti() {
+      const colors = ['#FFC72C', '#FFD700', '#FFF4B8', '#7FB77E', '#FF69B4', '#87CEEB'];
+
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animation = `confettiFall ${3 + Math.random() * 2}s linear forwards`;
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          confetti.style.width = (5 + Math.random() * 10) + 'px';
+          confetti.style.height = (5 + Math.random() * 10) + 'px';
+          document.body.appendChild(confetti);
+
+          setTimeout(() => confetti.remove(), 5000);
+        }, i * 50);
+      }
+    }
+
+    // Create floating sunflowers
+    function createSunflowers() {
+      const container = document.getElementById('sunflowers-container');
+      const sunflowerEmojis = ['🌻', '✨', '💛'];
+
+      for (let i = 0; i < 15; i++) {
+        const sunflower = document.createElement('div');
+        sunflower.className = 'sunflower';
+        sunflower.textContent = sunflowerEmojis[Math.floor(Math.random() * sunflowerEmojis.length)];
+        sunflower.style.left = Math.random() * 100 + '%';
+        sunflower.style.top = Math.random() * 100 + '%';
+        sunflower.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+        sunflower.style.animationDelay = Math.random() * 5 + 's';
+        sunflower.style.animationDuration = (15 + Math.random() * 10) + 's';
+        container.appendChild(sunflower);
+      }
+    }
+
+    // Initialize gallery with custom pictures
+    function initializeGallery() {
+      const container = document.querySelector('.gallery-container');
+
+      customPictures.forEach((url, index) => {
+        const imageEl = document.createElement('div');
+        imageEl.className = 'gallery-image';
+        if (index === 0) imageEl.classList.add('active');
+
+        imageEl.id = `gallery-image-${index}`;
+        imageEl.innerHTML = `
+      <img src="${url}" alt="Memory ${index + 1}" loading="lazy"
+      onerror="this.parentElement.style.background='#e5e7eb';">
+    `;
+
+        container.insertBefore(imageEl, container.querySelector('.gallery-nav'));
+      });
+    }
+
+    // Apply configuration to UI
+    function applyConfig() {
+      document.getElementById('greeting-display').textContent = config.greeting_text;
+      document.getElementById('final-display').textContent = config.final_message;
+      document.getElementById('name-display').textContent = config.recipient_name;
+
+      document.body.style.background = `linear-gradient(135deg, ${config.background_color} 0%, ${config.surface_color} 50%, ${config.background_color} 100%)`;
+    }
+
+    // Element SDK integration
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      applyConfig();
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (v) => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (v) => { cfg.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (v) => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ["recipient_name", cfg.recipient_name || defaultConfig.recipient_name],
+        ["greeting_text", cfg.greeting_text || defaultConfig.greeting_text],
+        ["final_message", cfg.final_message || defaultConfig.final_message]
+      ]);
+    }
+
+    // Initialize
+    createSunflowers();
+    initializeGallery();
+    applyConfig();
+
+    // Enter key support for name input
+    document.getElementById('name-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        checkName();
+      }
+    });
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+</body>
+
+</html>
